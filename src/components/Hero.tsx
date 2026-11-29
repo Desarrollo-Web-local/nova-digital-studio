@@ -1,0 +1,122 @@
+import { ArrowRight, CircleCheck, Clock, Wallet } from "lucide-react";
+
+export default function Hero() {
+  return (
+    <section id="inicio" className="relative overflow-hidden bg-white pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-soft px-3 py-1 text-xs font-semibold text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            Estudio de desarrollo web en Chile
+          </span>
+
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.4rem]">
+            Páginas web a medida en código, <span className="text-accent">listas en 5 días</span>
+          </h1>
+
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+            Pagas el 100% recién cuando tu sitio está terminado y te lo entregamos. El diseño lo decides
+            tú desde el día uno: lo apruebas antes de escribir una sola línea de código
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#planes"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+            >
+              Ver planes
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#portafolio"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-soft"
+            >
+              Ver portafolio
+            </a>
+          </div>
+
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+            <li className="flex items-center gap-2">
+              <CircleCheck size={16} className="text-accent" /> Sin pago por adelantado
+            </li>
+            <li className="flex items-center gap-2">
+              <CircleCheck size={16} className="text-accent" /> Sin plantillas
+            </li>
+            <li className="flex items-center gap-2">
+              <CircleCheck size={16} className="text-accent" /> Panel de administración incluido
+            </li>
+          </ul>
+        </div>
+
+        <HeroPreview />
+      </div>
+    </section>
+  );
+}
+
+function HeroPreview() {
+  return (
+    <div className="relative mx-auto w-full max-w-lg lg:max-w-none" aria-hidden="true">
+      <div className="absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-br from-blue-50 via-white to-soft" />
+
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_30px_60px_-30px_rgba(15,23,42,0.25)]">
+        <div className="flex items-center gap-2 border-b border-slate-100 bg-soft px-4 py-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <div className="ml-3 flex-1 rounded-md border border-slate-200 bg-white px-3 py-1 text-[11px] text-muted">
+            tunegocio.cl
+          </div>
+        </div>
+
+        <div className="p-6 sm:p-8">
+          <div className="flex items-center justify-between">
+            <div className="h-3 w-20 rounded-full bg-ink" />
+            <div className="flex gap-3">
+              <div className="h-2 w-10 rounded-full bg-slate-200" />
+              <div className="h-2 w-10 rounded-full bg-slate-200" />
+              <div className="h-2 w-10 rounded-full bg-slate-200" />
+            </div>
+          </div>
+
+          <div className="mt-10 space-y-3">
+            <div className="h-4 w-4/5 rounded-full bg-ink" />
+            <div className="h-4 w-3/5 rounded-full bg-ink" />
+            <div className="h-2.5 w-2/3 rounded-full bg-slate-200" />
+          </div>
+          <div className="mt-6 h-8 w-28 rounded-full bg-accent" />
+
+          <div className="mt-10 grid grid-cols-3 gap-3">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="rounded-xl border border-slate-100 bg-soft p-3">
+                <div className="aspect-[4/3] rounded-lg bg-slate-200/70" />
+                <div className="mt-3 h-2 w-3/4 rounded-full bg-slate-300" />
+                <div className="mt-2 h-2 w-1/2 rounded-full bg-slate-200" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute -left-4 top-1/3 hidden items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg sm:flex">
+        <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-accent">
+          <Wallet size={18} />
+        </span>
+        <div>
+          <p className="text-xs text-muted">Pago por adelantado</p>
+          <p className="text-sm font-bold text-ink">$0</p>
+        </div>
+      </div>
+
+      <div className="absolute -right-4 -bottom-5 hidden items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg sm:flex">
+        <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-accent">
+          <Clock size={18} />
+        </span>
+        <div>
+          <p className="text-xs text-muted">Entrega</p>
+          <p className="text-sm font-bold text-ink">5 días</p>
+        </div>
+      </div>
+    </div>
+  );
+}
