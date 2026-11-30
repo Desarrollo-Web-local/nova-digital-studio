@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Globe, LoaderCircle, Monitor, RotateCw, ShieldCheck, Smartphone, X } from "lucide-react";
 import { domainOf } from "@/lib/config";
 
@@ -27,9 +27,17 @@ export default function SitePreviewModal({
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
+  // Cierre animado: se marca data-closing y se desmonta al terminar la animación (180ms)
+  const [closing, setClosing] = useState(false);
+  const requestClose = useCallback(() => setClosing(true), []);
+  useEffect(() => {
+    if (!closing) return;
+    const t = setTimeout(onClose, 180);
+    return () => clearTimeout(t);
+  }, [closing, onClose]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && requestClose();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -38,7 +46,7 @@ export default function SitePreviewModal({
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   useEffect(() => {
     if (!loading) return;
@@ -64,11 +72,12 @@ export default function SitePreviewModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Vista interactiva de ${title}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-2 backdrop-blur-sm sm:p-6"
-      onClick={onClose}
+      data-closing={closing ? "" : undefined}
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-2 backdrop-blur-sm sm:p-6"
+      onClick={requestClose}
     >
       <div
-        className="flex h-full max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="modal-panel flex h-full max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Barra superior */}
@@ -127,7 +136,7 @@ export default function SitePreviewModal({
             <button
               ref={closeRef}
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               aria-label="Cerrar vista"
               className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-soft hover:text-ink"
             >
@@ -178,7 +187,7 @@ export default function SitePreviewModal({
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
+                    className="press mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-accent-dark"
                   >
                     Abrir sitio en pestaña nueva <ArrowUpRight size={16} />
                   </a>

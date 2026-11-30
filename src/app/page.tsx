@@ -9,6 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Logo from "@/components/Logo";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <ScrollReveal />
     </>
   );
 }

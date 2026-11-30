@@ -1,6 +1,7 @@
 import { getProyectos } from "@/lib/data";
 import SectionHeading from "./SectionHeading";
 import ProjectGrid from "./ProjectGrid";
+import { revealDelay } from "@/lib/motion";
 
 export default function Portfolio({ children }: { children: React.ReactNode }) {
   return (
@@ -11,7 +12,7 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           title="Proyectos reales, en línea y funcionando"
           subtitle="Cada sitio está hecho a medida, en código y con el diseño que eligió cada cliente"
         />
-        <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-slate-500 text-pretty">
+        <p data-reveal style={revealDelay(1)} className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-slate-500 text-pretty">
           Hemos desarrollado más sitios de los que ves aquí. Esta es una selección de proyectos cuyos dueños nos
           autorizaron a mostrarlos como ejemplo y referencia
         </p>

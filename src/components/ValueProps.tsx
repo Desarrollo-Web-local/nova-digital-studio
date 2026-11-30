@@ -1,4 +1,5 @@
 import { LayoutDashboard, Palette, Search, Wallet } from "lucide-react";
+import { revealDelay } from "@/lib/motion";
 import SectionHeading from "./SectionHeading";
 
 const items = [
@@ -35,16 +36,15 @@ export default function ValueProps() {
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 transition-shadow hover:shadow-[0_12px_30px_-18px_rgba(15,23,42,0.3)]"
-            >
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-accent">
+          {items.map(({ icon: Icon, title, text }, i) => (
+            <div key={title} data-reveal style={revealDelay(i)}>
+            <div className="lift group h-full rounded-2xl border border-slate-200/80 bg-white p-6 hover:border-slate-300 hover:shadow-[0_16px_34px_-20px_rgba(15,23,42,0.35)]">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-accent transition-colors duration-300 ease-out group-hover:bg-accent group-hover:text-white">
                 <Icon size={20} />
               </span>
               <h3 className="mt-5 text-base font-bold text-ink">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            </div>
             </div>
           ))}
         </div>

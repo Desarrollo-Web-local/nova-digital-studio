@@ -40,7 +40,7 @@ export default function CopyEmailButton({
       type="button"
       onClick={copy}
       aria-label={copied ? "Correo copiado" : `Copiar ${email}`}
-      className={`inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition-colors ${
+      className={`inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold press ${
         variant === "dark"
           ? copied
             ? "border-accent bg-accent/15 text-white"

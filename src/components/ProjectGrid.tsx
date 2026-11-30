@@ -6,6 +6,7 @@ import { ArrowUpRight, FolderOpen, Globe, MousePointerClick, Play, ShieldCheck }
 import type { Proyecto } from "@/lib/types";
 import { domainOf, isSupabaseImage } from "@/lib/config";
 import { rubroOf } from "@/lib/rubros";
+import { revealDelay } from "@/lib/motion";
 import VideoModal from "./VideoModal";
 import SitePreviewModal from "./SitePreviewModal";
 
@@ -39,7 +40,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
   return (
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {proyectos.map((p) => {
+        {proyectos.map((p, i) => {
           const rubro = rubroOf(p);
           const openSite =
             p.url_sitio && p.embeddable
@@ -47,10 +48,8 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
               : undefined;
 
           return (
-            <article
-              key={p.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.35)]"
-            >
+            <div key={p.id} data-reveal style={revealDelay(i)} className="flex">
+            <article className="lift group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-[0_24px_48px_-26px_rgba(15,23,42,0.4)]">
               <Preview proyecto={p} rubro={rubro} onOpen={openSite} />
 
               <div className="flex flex-1 flex-col p-6">
@@ -66,7 +65,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
                     <button
                       type="button"
                       onClick={openSite}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+                      className="press inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark"
                     >
                       <MousePointerClick size={15} /> Probar web aquí
                     </button>
@@ -77,7 +76,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
                         href={p.url_sitio}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
+                        className={`press inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold ${
                           p.embeddable
                             ? "border border-slate-200 py-2 text-ink hover:border-slate-300 hover:bg-soft"
                             : "bg-accent py-2.5 text-white hover:bg-accent-dark"
@@ -90,7 +89,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
                       <button
                         type="button"
                         onClick={() => setModal({ kind: "video", url: p.video_url!, title: p.titulo })}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                        className="press inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-ink hover:border-accent hover:text-accent"
                       >
                         <Play size={14} /> Ver demo en video
                       </button>
@@ -99,6 +98,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
                 </div>
               </div>
             </article>
+            </div>
           );
         })}
       </div>
@@ -156,7 +156,7 @@ function Preview({
           sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
           unoptimized={!isSupabaseImage(p.imagen_url!)}
           onError={() => setImageFailed(true)}
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       ) : showLive ? (
         <LiveThumbnail url={p.url_sitio!} title={p.titulo} placeholder={fallback} onFail={failThumb} />
@@ -169,9 +169,9 @@ function Preview({
           type="button"
           onClick={onOpen}
           aria-label={`Probar ${p.titulo} aquí`}
-          className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-ink/50 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
+          className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-ink/50 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 focus-visible:opacity-100"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow">
+          <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow transition-transform duration-300 ease-out group-hover:translate-y-0">
             <MousePointerClick size={14} /> Probar web aquí
           </span>
         </button>
@@ -264,7 +264,7 @@ function SiteFallbackCard({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-accent"
+              className="press mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-accent"
             >
               Abrir sitio en pestaña nueva <ArrowUpRight size={13} />
             </a>

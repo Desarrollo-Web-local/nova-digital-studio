@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 function getEmbedUrl(url: string): string | null {
@@ -20,8 +20,17 @@ export default function VideoModal({
   title: string;
   onClose: () => void;
 }) {
+  // Cierre animado: se marca data-closing y se desmonta al terminar la animación (180ms)
+  const [closing, setClosing] = useState(false);
+  const requestClose = useCallback(() => setClosing(true), []);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    if (!closing) return;
+    const t = setTimeout(onClose, 180);
+    return () => clearTimeout(t);
+  }, [closing, onClose]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && requestClose();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -29,7 +38,7 @@ export default function VideoModal({
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   const embed = getEmbedUrl(url);
 
@@ -38,18 +47,19 @@ export default function VideoModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Demo de ${title}`}
-      className="fixed inset-0 z-50 grid place-items-center bg-ink/70 p-4 backdrop-blur-sm"
-      onClick={onClose}
+      data-closing={closing ? "" : undefined}
+      className="modal-backdrop fixed inset-0 z-50 grid place-items-center bg-ink/70 p-4 backdrop-blur-sm"
+      onClick={requestClose}
     >
       <div
-        className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="modal-panel w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
           <p className="text-sm font-semibold text-ink">{title}</p>
           <button
             type="button"
-            onClick={onClose}
+            onClick={requestClose}
             aria-label="Cerrar"
             className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-soft hover:text-ink"
           >

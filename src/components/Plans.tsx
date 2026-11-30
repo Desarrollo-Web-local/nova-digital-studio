@@ -1,5 +1,6 @@
 import { Check, Sparkles } from "lucide-react";
 import { whatsappLink } from "@/lib/config";
+import { revealDelay } from "@/lib/motion";
 import SectionHeading from "./SectionHeading";
 
 type Plan = {
@@ -58,13 +59,13 @@ export default function Plans() {
         />
 
         <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
-          {plans.map((plan) => (
+          {plans.map((plan, i) => (
+            <div key={plan.name} data-reveal style={revealDelay(i, 90)} className="flex">
             <div
-              key={plan.name}
-              className={`relative flex flex-col rounded-2xl bg-white p-8 ${
+              className={`lift relative flex w-full flex-col rounded-2xl bg-white p-8 ${
                 plan.featured
-                  ? "border-2 border-accent shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] lg:-my-3 lg:py-11"
-                  : "border border-slate-200"
+                  ? "border-2 border-accent shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] hover:shadow-[0_32px_60px_-28px_rgba(37,99,235,0.65)] lg:-my-3 lg:py-11"
+                  : "border border-slate-200 hover:border-slate-300 hover:shadow-[0_24px_50px_-30px_rgba(15,23,42,0.35)]"
               }`}
             >
               {plan.featured && (
@@ -104,7 +105,7 @@ export default function Plans() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-10 inline-flex justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
+                className={`press mt-10 inline-flex justify-center rounded-full px-6 py-3.5 text-sm font-semibold ${
                   plan.featured
                     ? "bg-accent text-white hover:bg-accent-dark"
                     : "bg-ink text-white hover:bg-accent"
@@ -113,10 +114,11 @@ export default function Plans() {
                 Elegir {plan.name}
               </a>
             </div>
+            </div>
           ))}
         </div>
 
-        <p className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-muted">
+        <p data-reveal className="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-muted">
           <span className="font-semibold text-ink">Siempre priorizamos tus necesidades:</span> si tu
           proyecto requiere algo distinto, adaptamos el plan a lo que realmente necesitas y a tu presupuesto
         </p>

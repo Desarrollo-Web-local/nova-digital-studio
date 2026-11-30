@@ -1,5 +1,6 @@
 import { MessageSquareQuote, Star } from "lucide-react";
 import { getResenas } from "@/lib/data";
+import { revealDelay } from "@/lib/motion";
 import SectionHeading from "./SectionHeading";
 
 export default function Reviews({ children }: { children: React.ReactNode }) {
@@ -36,7 +37,7 @@ export async function ReviewsContent() {
 
   if (resenas.length === 0) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-soft px-8 py-14 text-center">
+      <div data-reveal className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-soft px-8 py-14 text-center">
         <span className="grid h-12 w-12 place-items-center rounded-xl bg-white text-accent shadow-sm">
           <MessageSquareQuote size={22} />
         </span>
@@ -50,8 +51,9 @@ export async function ReviewsContent() {
 
   return (
     <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
-      {resenas.map((r) => (
-        <figure key={r.id} className="mb-6 break-inside-avoid rounded-2xl border border-slate-200 bg-soft p-6">
+      {resenas.map((r, i) => (
+        <div key={r.id} data-reveal style={revealDelay(i)} className="mb-6 break-inside-avoid">
+        <figure className="lift rounded-2xl border border-slate-200 bg-soft p-6 hover:border-slate-300 hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.3)]">
           <Stars value={r.calificacion} />
           <blockquote className="mt-4 text-[15px] leading-relaxed text-ink">“{r.comentario}”</blockquote>
           <figcaption className="mt-5 flex items-center gap-3">
@@ -61,6 +63,7 @@ export async function ReviewsContent() {
             <span className="text-sm font-semibold text-ink">{r.nombre}</span>
           </figcaption>
         </figure>
+        </div>
       ))}
     </div>
   );
