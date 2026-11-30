@@ -25,7 +25,7 @@ export default function Logo({
       <img
         src={LOGO_SRC}
         alt={BRAND_NAME}
-        className={`w-auto object-contain ${size === "sm" ? "h-7" : "h-9"}`}
+        className={`w-auto max-w-full object-contain ${size === "sm" ? "h-9" : "h-14 md:h-16"}`}
       />
     );
   }
@@ -34,11 +34,11 @@ export default function Logo({
     <span
       className={`flex items-center gap-2 font-bold tracking-tight ${
         tone === "light" ? "text-white" : "text-ink"
-      } ${size === "sm" ? "text-sm" : "text-base"}`}
+      } ${size === "sm" ? "text-sm" : "text-lg md:text-xl"}`}
     >
       <span
         className={`grid place-items-center rounded-lg bg-accent font-extrabold text-white ${
-          size === "sm" ? "h-6 w-6 text-xs" : "h-7 w-7 text-sm"
+          size === "sm" ? "h-6 w-6 text-xs" : "h-9 w-9 text-base md:h-10 md:w-10"
         }`}
         aria-hidden="true"
       >

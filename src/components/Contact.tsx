@@ -5,7 +5,7 @@ import CopyEmailButton from "./CopyEmailButton";
 export default function Contact() {
   return (
     <section id="contacto" className="bg-soft py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16">
         <div className="rounded-3xl bg-ink px-6 py-14 sm:px-16">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-300">Contacto</p>

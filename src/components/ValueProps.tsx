@@ -27,7 +27,7 @@ const items = [
 export default function ValueProps() {
   return (
     <section id="servicios" className="bg-soft py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16">
         <SectionHeading
           eyebrow="Servicios"
           title="Todo lo que tu negocio necesita para vender en línea"

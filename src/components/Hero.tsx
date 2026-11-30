@@ -2,8 +2,8 @@ import { ArrowRight, CircleCheck, Clock, Wallet } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden bg-white pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
+    <section id="inicio" className="relative overflow-hidden bg-white pt-36 pb-20 sm:pt-44 sm:pb-28">
+      <div className="mx-auto grid w-full max-w-[1600px] items-center gap-16 px-6 sm:px-10 lg:px-16 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-soft px-3 py-1 text-xs font-semibold text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />

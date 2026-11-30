@@ -5,7 +5,7 @@ import SectionHeading from "./SectionHeading";
 export default function Reviews({ children }: { children: React.ReactNode }) {
   return (
     <section id="resenas" className="bg-white py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16">
         <SectionHeading
           eyebrow="Reseñas"
           title="Lo que dicen nuestros clientes"

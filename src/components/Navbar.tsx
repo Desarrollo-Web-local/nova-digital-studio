@@ -30,7 +30,7 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
           : "border-b border-transparent bg-white/0"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <nav className="mx-auto flex h-20 w-full max-w-[1600px] items-center justify-between gap-4 px-6 sm:px-10 md:h-24 lg:px-16">
         <a href="#inicio" className="flex items-center" aria-label="Nova Digital Studio, ir al inicio">
           {logo}
         </a>
@@ -67,7 +67,7 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
       </nav>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white px-5 pb-5 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-6 pb-5 sm:px-10 md:hidden">
           <ul className="flex flex-col py-2">
             {links.map((l) => (
               <li key={l.href}>

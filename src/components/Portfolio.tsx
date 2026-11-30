@@ -5,7 +5,7 @@ import ProjectGrid from "./ProjectGrid";
 export default function Portfolio({ children }: { children: React.ReactNode }) {
   return (
     <section id="portafolio" className="bg-white py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16">
         <SectionHeading
           eyebrow="Portafolio"
           title="Proyectos reales, en línea y funcionando"
