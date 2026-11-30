@@ -11,6 +11,10 @@ export default function Portfolio({ children }: { children: React.ReactNode }) {
           title="Proyectos reales, en línea y funcionando"
           subtitle="Cada sitio está hecho a medida, en código y con el diseño que eligió cada cliente"
         />
+        <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-slate-500 text-pretty">
+          Hemos desarrollado más sitios de los que ves aquí. Esta es una selección de proyectos cuyos dueños nos
+          autorizaron a mostrarlos como ejemplo y referencia
+        </p>
         <div className="mt-14">{children}</div>
       </div>
     </section>

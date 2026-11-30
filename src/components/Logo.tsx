@@ -4,6 +4,20 @@ import { BRAND_NAME } from "@/lib/config";
 
 const LOGO_SRC = "/images/logo.png";
 
+/**
+ * El PNG actual (1672×941) trae mucho margen blanco: el texto ocupa solo la
+ * zona central. Este recorte (en píxeles del archivo original) se aplica por
+ * CSS para que el logo se vea grande sin modificar la imagen.
+ * Si cambias el logo por uno ya recortado, pon CROP = null.
+ */
+const IMAGE = { width: 1672, height: 941 };
+const CROP: { x: number; y: number; width: number; height: number } | null = {
+  x: 280,
+  y: 332,
+  width: 1122,
+  height: 266,
+};
+
 function hasLogoFile() {
   return existsSync(path.join(process.cwd(), "public", "images", "logo.png"));
 }
@@ -20,13 +34,35 @@ export default function Logo({
   size?: "sm" | "md";
 }) {
   if (hasLogoFile()) {
+    const height = size === "sm" ? "h-9" : "h-11 sm:h-12 md:h-14";
+
+    if (!CROP) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element -- proporción del logo desconocida
+        <img src={LOGO_SRC} alt={BRAND_NAME} className={`${height} w-auto max-w-full object-contain`} />
+      );
+    }
+
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- proporción del logo desconocida
-      <img
-        src={LOGO_SRC}
-        alt={BRAND_NAME}
-        className={`w-auto max-w-full object-contain ${size === "sm" ? "h-9" : "h-14 md:h-16"}`}
-      />
+      <span
+        className={`relative block max-w-full shrink-0 overflow-hidden ${height}`}
+        style={{ aspectRatio: `${CROP.width} / ${CROP.height}` }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- recorte por CSS de un PNG con margen */}
+        <img
+          src={LOGO_SRC}
+          alt={BRAND_NAME}
+          width={IMAGE.width}
+          height={IMAGE.height}
+          className="absolute max-w-none"
+          style={{
+            width: `${(IMAGE.width / CROP.width) * 100}%`,
+            height: "auto",
+            left: `${(-CROP.x / CROP.width) * 100}%`,
+            top: `${(-CROP.y / CROP.height) * 100}%`,
+          }}
+        />
+      </span>
     );
   }
 

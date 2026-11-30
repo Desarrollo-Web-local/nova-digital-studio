@@ -5,16 +5,18 @@ import Image from "next/image";
 import { ExternalLink, ImageOff, LoaderCircle, Pencil, Plus, Trash, Video, X } from "lucide-react";
 import { getBrowserClient } from "@/lib/supabase";
 import { isSupabaseImage } from "@/lib/config";
+import { rubroOf } from "@/lib/rubros";
 import { refreshPublicContent } from "@/app/actions";
 import type { Proyecto } from "@/lib/types";
 import FileUpload from "./FileUpload";
 import { Field, Notice, inputClass } from "./ui";
 
-type FormState = Omit<Proyecto, "id" | "created_at">;
+type FormState = Omit<Proyecto, "id" | "created_at" | "embeddable">;
 
 const emptyForm: FormState = {
   titulo: "",
   categoria: "",
+  rubro: "",
   descripcion: "",
   imagen_url: "",
   url_sitio: "",
@@ -34,11 +36,16 @@ export default function ProjectsManager() {
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
+  /** La columna "rubro" se agrega con supabase/schema.sql; hasta entonces no se envía */
+  const [hasRubroColumn, setHasRubroColumn] = useState(false);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from("proyectos").select("*").order("orden", { ascending: true });
     if (error) setError(error.message);
-    else setItems((data ?? []) as Proyecto[]);
+    else {
+      setItems((data ?? []) as Proyecto[]);
+      setHasRubroColumn(Boolean(data?.length && "rubro" in data[0]));
+    }
     setLoading(false);
   }, [supabase]);
 
@@ -63,6 +70,7 @@ export default function ProjectsManager() {
     setForm({
       titulo: p.titulo,
       categoria: p.categoria ?? "",
+      rubro: p.rubro ?? rubroOf(p) ?? "",
       descripcion: p.descripcion ?? "",
       imagen_url: p.imagen_url ?? "",
       url_sitio: p.url_sitio ?? "",
@@ -81,6 +89,7 @@ export default function ProjectsManager() {
     const payload = {
       titulo: form.titulo.trim(),
       categoria: nullable(form.categoria),
+      ...(hasRubroColumn ? { rubro: nullable(form.rubro ?? null) } : {}),
       descripcion: nullable(form.descripcion),
       imagen_url: nullable(form.imagen_url),
       url_sitio: nullable(form.url_sitio),
@@ -98,6 +107,14 @@ export default function ProjectsManager() {
 
     setEditingId(null);
     flash(editingId === "new" ? "Proyecto creado" : "Proyecto actualizado");
+    await load();
+    await refreshPublicContent();
+  }
+
+  async function setImage(id: string, url: string) {
+    const { error } = await supabase.from("proyectos").update({ imagen_url: url }).eq("id", id);
+    if (error) return setError(error.message);
+    flash("Imagen actualizada");
     await load();
     await refreshPublicContent();
   }
@@ -165,8 +182,23 @@ export default function ProjectsManager() {
           </div>
 
           <div className="mt-5 grid gap-5">
-            <Field label="Categoría" hint="Ej: E-commerce, Landing page, Restaurante">
+            <Field label="Categoría" hint="Tipo de sitio. Ej: E-commerce, Landing page">
               <input value={form.categoria ?? ""} onChange={(e) => set("categoria", e.target.value)} className={inputClass} />
+            </Field>
+            <Field
+              label="Rubro"
+              hint={
+                hasRubroColumn
+                  ? "Giro del negocio. Ej: Asesoría inmobiliaria, Diseño de interiores"
+                  : "Para guardarlo, ejecuta supabase/schema.sql en Supabase (agrega la columna rubro)"
+              }
+            >
+              <input
+                value={form.rubro ?? ""}
+                onChange={(e) => set("rubro", e.target.value)}
+                disabled={!hasRubroColumn}
+                className={`${inputClass} disabled:cursor-not-allowed disabled:opacity-60`}
+              />
             </Field>
             <Field label="Descripción">
               <textarea
@@ -177,7 +209,10 @@ export default function ProjectsManager() {
               />
             </Field>
 
-            <Field label="Imagen" hint="Sube una imagen o pega una URL pública">
+            <Field
+              label="Imagen o captura"
+              hint="Sube una imagen (se guarda en el bucket media) o pega una URL pública. Recomendada si el sitio no se puede mostrar incrustado"
+            >
               <div className="flex gap-2">
                 <input
                   type="url"
@@ -196,15 +231,24 @@ export default function ProjectsManager() {
               </div>
             </Field>
             {form.imagen_url && (
-              <div className="relative aspect-[16/10] w-full max-w-xs overflow-hidden rounded-xl border border-slate-200 bg-soft">
-                <Image
-                  src={form.imagen_url}
-                  alt="Vista previa"
-                  fill
-                  sizes="320px"
-                  unoptimized={!isSupabaseImage(form.imagen_url)}
-                  className="object-cover"
-                />
+              <div className="flex items-end gap-3">
+                <div className="relative aspect-[16/10] w-full max-w-xs overflow-hidden rounded-xl border border-slate-200 bg-soft">
+                  <Image
+                    src={form.imagen_url}
+                    alt="Vista previa"
+                    fill
+                    sizes="320px"
+                    unoptimized={!isSupabaseImage(form.imagen_url)}
+                    className="object-cover object-top"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => set("imagen_url", "")}
+                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-muted hover:border-red-200 hover:text-red-600"
+                >
+                  <X size={13} /> Quitar imagen
+                </button>
               </div>
             )}
 
@@ -290,7 +334,7 @@ export default function ProjectsManager() {
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-2 text-xs text-muted">
                   <span className="rounded-md bg-soft px-1.5 py-0.5 font-semibold">#{p.orden}</span>
-                  {p.categoria}
+                  <span className="truncate">{[p.categoria, rubroOf(p)].filter(Boolean).join(" · ")}</span>
                 </p>
                 <p className="mt-1 truncate font-semibold text-ink">{p.titulo}</p>
                 <p className="mt-0.5 flex gap-3 text-xs text-muted">
@@ -326,7 +370,14 @@ export default function ProjectsManager() {
                   </button>
                 </div>
               ) : (
-                <div className="flex shrink-0 gap-1">
+                <div className="flex shrink-0 items-center gap-1">
+                  <FileUpload
+                    accept="image/*"
+                    folder="proyectos/imagenes"
+                    label="Imagen"
+                    onUploaded={(url) => setImage(p.id, url)}
+                    onError={setError}
+                  />
                   <button
                     type="button"
                     onClick={() => startEdit(p)}

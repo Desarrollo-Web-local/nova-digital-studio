@@ -1,24 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, LoaderCircle, Monitor, RotateCw, Smartphone, X } from "lucide-react";
+import { ArrowUpRight, Globe, LoaderCircle, Monitor, RotateCw, ShieldCheck, Smartphone, X } from "lucide-react";
 import { domainOf } from "@/lib/config";
 
 type Device = "desktop" | "mobile";
 
+/** Si el sitio no termina de cargar en este tiempo, se ofrece abrirlo en una pestaña nueva */
+const LOAD_TIMEOUT_MS = 10000;
+
 export default function SitePreviewModal({
   url,
   title,
+  rubro,
   onClose,
 }: {
   url: string;
   title: string;
+  rubro?: string | null;
   onClose: () => void;
 }) {
   const [device, setDevice] = useState<Device>(() =>
     typeof window !== "undefined" && window.innerWidth < 768 ? "mobile" : "desktop",
   );
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -34,14 +40,22 @@ export default function SitePreviewModal({
     };
   }, [onClose]);
 
+  useEffect(() => {
+    if (!loading) return;
+    const t = setTimeout(() => setFailed(true), LOAD_TIMEOUT_MS);
+    return () => clearTimeout(t);
+  }, [loading, device, reloadKey]);
+
   function switchDevice(d: Device) {
     if (d === device) return;
     setDevice(d);
     setLoading(true);
+    setFailed(false);
   }
 
   function reload() {
     setLoading(true);
+    setFailed(false);
     setReloadKey((k) => k + 1);
   }
 
@@ -105,9 +119,10 @@ export default function SitePreviewModal({
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-soft md:inline-flex"
+              aria-label="Abrir sitio en pestaña nueva"
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-soft md:px-3"
             >
-              Abrir en pestaña nueva <ArrowUpRight size={15} />
+              <span className="hidden md:inline">Abrir en pestaña nueva</span> <ArrowUpRight size={15} />
             </a>
             <button
               ref={closeRef}
@@ -131,17 +146,60 @@ export default function SitePreviewModal({
             }`}
             style={device === "mobile" ? { height: "calc(100% - 2.5rem)" } : undefined}
           >
-            {loading && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white text-muted">
+            {loading && !failed && (
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white px-6 text-center text-muted">
                 <LoaderCircle className="animate-spin text-accent" />
                 <p className="text-sm">Cargando {domainOf(url)}</p>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-accent hover:underline"
+                >
+                  ¿Tarda mucho? Ábrelo en una pestaña nueva
+                </a>
+              </div>
+            )}
+            {failed && (
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-gradient-to-br from-white via-soft to-blue-50 p-6">
+                <div className="flex max-w-sm flex-col items-center text-center">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-accent shadow-sm ring-1 ring-slate-200">
+                    <Globe size={22} />
+                  </span>
+                  <p className="mt-4 text-lg font-bold text-ink">{title}</p>
+                  {rubro && <p className="mt-1 text-sm text-muted">{rubro}</p>}
+                  <p className="mt-1 text-sm font-medium text-accent">{domainOf(url)}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-500">
+                    <ShieldCheck size={14} className="mr-1 inline -translate-y-px text-slate-400" />
+                    Este sitio no permite mostrarse dentro de otras páginas o está tardando en responder. Puedes
+                    visitarlo directamente, se abrirá en una pestaña nueva
+                  </p>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
+                  >
+                    Abrir sitio en pestaña nueva <ArrowUpRight size={16} />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={reload}
+                    className="mt-3 text-xs font-semibold text-muted hover:text-ink"
+                  >
+                    Intentar cargar de nuevo
+                  </button>
+                </div>
               </div>
             )}
             <iframe
               key={`${device}-${reloadKey}`}
               src={url}
               title={`Sitio web de ${title}`}
-              onLoad={() => setLoading(false)}
+              onLoad={() => {
+                setLoading(false);
+                setFailed(false);
+              }}
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full w-full bg-white"

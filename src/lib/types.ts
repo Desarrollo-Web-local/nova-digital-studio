@@ -2,6 +2,8 @@ export type Proyecto = {
   id: string;
   titulo: string;
   categoria: string | null;
+  /** Giro del negocio del cliente (ej: "Asesoría inmobiliaria") */
+  rubro?: string | null;
   descripcion: string | null;
   imagen_url: string | null;
   url_sitio: string | null;

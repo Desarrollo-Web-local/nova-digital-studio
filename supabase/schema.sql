@@ -5,6 +5,7 @@ create table if not exists public.proyectos (
   id uuid primary key default gen_random_uuid(),
   titulo text not null,
   categoria text,
+  rubro text,
   descripcion text,
   imagen_url text,
   url_sitio text,
@@ -25,6 +26,7 @@ create table if not exists public.resenas (
 -- Si las tablas ya existían, asegura que tengan todas las columnas
 alter table public.proyectos add column if not exists titulo text;
 alter table public.proyectos add column if not exists categoria text;
+alter table public.proyectos add column if not exists rubro text;
 alter table public.proyectos add column if not exists descripcion text;
 alter table public.proyectos add column if not exists imagen_url text;
 alter table public.proyectos add column if not exists url_sitio text;
@@ -84,3 +86,9 @@ create policy "media edicion admin" on storage.objects
 drop policy if exists "media borrado admin" on storage.objects;
 create policy "media borrado admin" on storage.objects
   for delete to authenticated using (bucket_id = 'media');
+
+-- Rubro de los proyectos actuales (solo rellena los que están vacíos)
+update public.proyectos set rubro = 'Asesoría inmobiliaria' where titulo = 'Mi Casa en el Sur' and rubro is null;
+update public.proyectos set rubro = 'Diseño de interiores' where titulo = 'EquipaDepto' and rubro is null;
+update public.proyectos set rubro = 'Asistencia técnica para adultos mayores' where titulo = 'SillaUP' and rubro is null;
+update public.proyectos set rubro = 'Taller de tubos de escape para automóviles' where titulo = 'Escapes La Florida' and rubro is null;
