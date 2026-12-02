@@ -42,10 +42,10 @@ export default function Profile() {
               {PROFILE_PHOTO ? (
                 <Image
                   src={PROFILE_PHOTO}
-                  alt="Matías Tirado, Ingeniero Civil Industrial"
+                  alt="Matías Tirado - Ingeniero Civil Industrial"
                   fill
                   sizes="(min-width: 1024px) 34vw, 384px"
-                  className="object-cover"
+                  className="object-cover object-[50%_22%]"
                 />
               ) : (
                 <PhotoPlaceholder />

@@ -33,8 +33,8 @@ export function domainOf(url: string) {
 
 /**
  * Foto del perfil de Matías. Para cambiarla, deja la imagen en
- * public/images/matias-tirado.jpg (idealmente cuadrada, 800×800 o más) y
- * escribe aquí "/images/matias-tirado.jpg". Si está vacío se muestra un marcador.
+ * public/ (ej. public/Matias.jpeg, idealmente 800×800 o más) y escribe aquí
+ * su ruta pública, ej. "/Matias.jpeg". Si está vacío se muestra un marcador.
  */
-export const PROFILE_PHOTO = "";
+export const PROFILE_PHOTO = "/Matias.jpeg";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/matiastiradoingcivilindustrial";
