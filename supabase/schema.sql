@@ -35,6 +35,8 @@ alter table public.proyectos add column if not exists orden integer not null def
 alter table public.proyectos add column if not exists created_at timestamptz not null default now();
 
 alter table public.resenas add column if not exists nombre text;
+alter table public.resenas add column if not exists cliente_nombre text;
+alter table public.resenas add column if not exists empresa text;
 alter table public.resenas add column if not exists calificacion integer not null default 5;
 alter table public.resenas add column if not exists comentario text;
 alter table public.resenas add column if not exists visible boolean not null default true;
@@ -56,6 +58,22 @@ create policy "proyectos lectura publica" on public.proyectos
 drop policy if exists "resenas visibles publicas" on public.resenas;
 create policy "resenas visibles publicas" on public.resenas
   for select using (visible = true or auth.role() = 'authenticated');
+
+-- Reseñas enviadas desde el sitio público: el visitante solo puede INSERTAR,
+-- siempre ocultas (visible = false) y con largos acotados. Se aprueban en /admin.
+grant insert (cliente_nombre, nombre, empresa, comentario, calificacion, visible)
+  on public.resenas to anon;
+
+drop policy if exists "resenas envio publico" on public.resenas;
+create policy "resenas envio publico" on public.resenas
+  for insert to anon
+  with check (
+    visible = false
+    and calificacion between 1 and 5
+    and char_length(coalesce(nombre, '')) between 2 and 80
+    and char_length(coalesce(empresa, '')) <= 120
+    and char_length(coalesce(comentario, '')) between 10 and 600
+  );
 
 -- Escritura solo para usuarios autenticados (admin)
 drop policy if exists "proyectos admin" on public.proyectos;

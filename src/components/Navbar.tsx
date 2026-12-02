@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { whatsappLink } from "@/lib/config";
+import { cssVar } from "@/lib/motion";
 
 const links = [
   { href: "#servicios", label: "Servicios" },
   { href: "#portafolio", label: "Portafolio" },
+  { href: "#perfil", label: "Perfil" },
   { href: "#planes", label: "Planes" },
   { href: "#resenas", label: "Reseñas" },
 ];
@@ -22,6 +24,14 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Menú móvil: se cierra con Escape
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   // Sección activa: la que cruza la franja central de la pantalla
   useEffect(() => {
@@ -86,32 +96,43 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
             type="button"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
+            aria-controls="menu-movil"
             onClick={() => setOpen((v) => !v)}
             className="press grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-soft md:hidden"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            <span className="relative grid h-5 w-5 place-items-center">
+              <Menu size={20} className="menu-icon absolute" data-hidden={open ? "" : undefined} />
+              <X size={20} className="menu-icon absolute" data-hidden={open ? undefined : ""} />
+            </span>
           </button>
         </div>
       </nav>
 
-      {open && (
-        <div className="menu-in border-t border-slate-200 bg-white px-6 pb-5 sm:px-10 md:hidden">
-          <ul className="flex flex-col py-2">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active === l.href ? "true" : undefined}
-                  className={`flex items-center justify-between py-3 text-base font-medium transition-colors ${
-                    active === l.href ? "text-accent" : "text-ink"
-                  }`}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      {/* Siempre montado para poder animar también el cierre */}
+      <div
+        id="menu-movil"
+        data-open={open ? "" : undefined}
+        aria-hidden={!open}
+        inert={!open}
+        className="mobile-menu absolute inset-x-0 top-full border-y border-slate-200 bg-white px-6 pb-5 shadow-[0_18px_30px_-24px_rgba(15,23,42,0.4)] sm:px-10 md:hidden"
+      >
+        <ul className="flex flex-col py-2">
+          {links.map((l, i) => (
+            <li key={l.href} className="mobile-menu-item" style={cssVar("--item-delay", `${40 + i * 40}ms`)}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={active === l.href ? "true" : undefined}
+                className={`press flex items-center justify-between rounded-lg py-3 text-base font-medium ${
+                  active === l.href ? "text-accent" : "text-ink"
+                }`}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mobile-menu-item" style={cssVar("--item-delay", `${40 + links.length * 40}ms`)}>
           <a
             href={whatsappLink("Hola Nova Digital Studio, me gustaría cotizar una página web")}
             target="_blank"
@@ -121,7 +142,7 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
             Contacto por WhatsApp
           </a>
         </div>
-      )}
+      </div>
     </header>
   );
 }

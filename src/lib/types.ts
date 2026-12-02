@@ -16,9 +16,14 @@ export type Proyecto = {
 
 export type Resena = {
   id: string;
+  /** Nombre de quien deja la reseña (se guarda igual que `nombre`) */
+  cliente_nombre?: string | null;
   nombre: string;
+  /** Empresa o sitio web del cliente (opcional) */
+  empresa?: string | null;
   calificacion: number;
   comentario: string;
-  visible: boolean;
+  /** No se pide en la lectura pública (siempre true ahí) */
+  visible?: boolean;
   created_at?: string;
 };

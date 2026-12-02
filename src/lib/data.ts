@@ -61,13 +61,50 @@ export async function getResenas(): Promise<Resena[]> {
 
   const { data, error } = await createPublicClient()
     .from("resenas")
-    .select("*")
+    .select("id, cliente_nombre, nombre, empresa, comentario, calificacion, created_at")
     .eq("visible", true)
     .order("created_at", { ascending: false });
 
   if (error) {
     console.error("[resenas]", error.message);
-    return [];
+    return RESENAS_RESPALDO;
   }
-  return (data ?? []) as Resena[];
+  // Si aún no hay reseñas publicadas se muestran las de respaldo
+  return data && data.length > 0 ? (data as Resena[]) : RESENAS_RESPALDO;
 }
+
+/** Reseñas reales de clientes, usadas si Supabase no responde o la tabla está vacía */
+export const RESENAS_RESPALDO: Resena[] = [
+  {
+    id: "respaldo-micasaenelsur",
+    nombre: "Marianela Sanhueza",
+    empresa: "Mi Casa en el Sur · micasaenelsur.com",
+    calificacion: 5,
+    comentario:
+      "Quedé súper conforme con la página. Ahora puedo subir y actualizar las propiedades yo misma sin depender de nadie y los clientes me escriben directo al WhatsApp.",
+  },
+  {
+    id: "respaldo-equipadepto",
+    nombre: "Alina Tiurina",
+    empresa: "EquipaDepto",
+    calificacion: 5,
+    comentario:
+      "Matías entendió enseguida el estilo limpio que buscaba para mostrar los departamentos equipados. La página quedó rápida, ordenada y se ve súper bien en el celular.",
+  },
+  {
+    id: "respaldo-sillaup",
+    nombre: "Víctor Soto",
+    empresa: "SillaUP · sillaup.cl",
+    calificacion: 5,
+    comentario:
+      "Necesitábamos una web clara y fácil de leer para nuestro público y quedó tal cual la pedimos. Muy buena disposición para ajustar cada detalle hasta dejarla lista.",
+  },
+  {
+    id: "respaldo-escapeslaflorida",
+    nombre: "Iván Ramírez",
+    empresa: "Escapes La Florida · escapeslaflorida.cl",
+    calificacion: 5,
+    comentario:
+      "Desde que subimos la página nos llegan cotizaciones directo por WhatsApp todos los días. Cumplió con los plazos y quedó funcionando sin problemas.",
+  },
+];

@@ -12,6 +12,7 @@ export default function ReviewsManager() {
   const [items, setItems] = useState<Resena[]>([]);
   const [loading, setLoading] = useState(true);
   const [nombre, setNombre] = useState("");
+  const [empresa, setEmpresa] = useState("");
   const [comentario, setComentario] = useState("");
   const [calificacion, setCalificacion] = useState(5);
   const [visible, setVisible] = useState(true);
@@ -43,10 +44,18 @@ export default function ReviewsManager() {
     setError(null);
     const { error } = await supabase
       .from("resenas")
-      .insert({ nombre: nombre.trim(), comentario: comentario.trim(), calificacion, visible });
+      .insert({
+        cliente_nombre: nombre.trim(),
+        nombre: nombre.trim(),
+        empresa: empresa.trim() || null,
+        comentario: comentario.trim(),
+        calificacion,
+        visible,
+      });
     setSaving(false);
     if (error) return setError(error.message);
     setNombre("");
+    setEmpresa("");
     setComentario("");
     setCalificacion(5);
     setVisible(true);
@@ -78,13 +87,16 @@ export default function ReviewsManager() {
   return (
     <section>
       <h2 className="text-xl font-extrabold tracking-tight text-ink">Reseñas</h2>
-      <p className="text-sm text-muted">Solo las reseñas visibles aparecen en el sitio</p>
+      <p className="text-sm text-muted">Solo las reseñas visibles aparecen en el sitio. Las que envían los clientes llegan ocultas: revísalas y presiona el ojo para publicarlas</p>
 
       <form onSubmit={create} className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <h3 className="font-bold text-ink">Nueva reseña</h3>
         <div className="mt-5 grid gap-5">
           <Field label="Nombre del cliente">
             <input required value={nombre} onChange={(e) => setNombre(e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="Empresa o sitio web (opcional)">
+            <input value={empresa} onChange={(e) => setEmpresa(e.target.value)} className={inputClass} />
           </Field>
           <Field label="Comentario">
             <textarea
@@ -165,7 +177,8 @@ export default function ReviewsManager() {
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className="font-semibold text-ink">{r.nombre}</p>
+                  <p className="font-semibold text-ink">{r.cliente_nombre || r.nombre}</p>
+                  {r.empresa && <p className="text-sm text-muted">{r.empresa}</p>}
                   <div className="flex gap-0.5">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <Star
@@ -176,7 +189,7 @@ export default function ReviewsManager() {
                     ))}
                   </div>
                   {!r.visible && (
-                    <span className="rounded-md bg-soft px-1.5 py-0.5 text-xs font-semibold text-muted">Oculta</span>
+                    <span className="rounded-md bg-soft px-1.5 py-0.5 text-xs font-semibold text-muted">Oculta · pendiente de revisión</span>
                   )}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{r.comentario}</p>

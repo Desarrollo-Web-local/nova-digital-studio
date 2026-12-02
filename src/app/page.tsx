@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ValueProps from "@/components/ValueProps";
 import Portfolio, { PortfolioContent, PortfolioSkeleton } from "@/components/Portfolio";
+import Profile from "@/components/Profile";
 import Plans from "@/components/Plans";
 import Reviews, { ReviewsContent, ReviewsSkeleton } from "@/components/Reviews";
 import Contact from "@/components/Contact";
@@ -23,6 +24,7 @@ export default function Home() {
             <PortfolioContent />
           </Suspense>
         </Portfolio>
+        <Profile />
         <Plans />
         <Reviews>
           <Suspense fallback={<ReviewsSkeleton />}>

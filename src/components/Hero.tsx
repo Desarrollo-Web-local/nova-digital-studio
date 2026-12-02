@@ -44,14 +44,14 @@ export default function Hero() {
             </a>
           </div>
 
-          <ul style={heroDelay(320)} className="hero-in mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
-            <li className="flex items-center gap-2">
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+            <li style={heroDelay(320)} className="hero-in flex items-center gap-2">
               <CircleCheck size={16} className="text-accent" /> Sin pago por adelantado
             </li>
-            <li className="flex items-center gap-2">
+            <li style={heroDelay(390)} className="hero-in flex items-center gap-2">
               <CircleCheck size={16} className="text-accent" /> Sin plantillas
             </li>
-            <li className="flex items-center gap-2">
+            <li style={heroDelay(460)} className="hero-in flex items-center gap-2">
               <CircleCheck size={16} className="text-accent" /> Panel de administración incluido
             </li>
           </ul>

@@ -30,3 +30,11 @@ export function domainOf(url: string) {
     return url;
   }
 }
+
+/**
+ * Foto del perfil de Matías. Para cambiarla, deja la imagen en
+ * public/images/matias-tirado.jpg (idealmente cuadrada, 800×800 o más) y
+ * escribe aquí "/images/matias-tirado.jpg". Si está vacío se muestra un marcador.
+ */
+export const PROFILE_PHOTO = "";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/matiastiradoingcivilindustrial";
