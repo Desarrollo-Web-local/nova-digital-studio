@@ -30,7 +30,7 @@ export default function ReviewForm() {
           setSession((s) => s + 1);
           setOpen(true);
         }}
-        className="press group inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-ink shadow-sm hover:border-accent hover:text-accent"
+        className="press group inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-ink shadow-sm hover:border-accent hover:bg-ice hover:text-accent-dark"
       >
         <PenLine size={16} className="transition-transform duration-200 ease-out group-hover:-rotate-12" />
         Dejar una reseña

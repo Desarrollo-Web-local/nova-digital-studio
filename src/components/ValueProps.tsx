@@ -27,7 +27,7 @@ const items = [
 
 export default function ValueProps() {
   return (
-    <section id="servicios" className="bg-soft py-24 sm:py-28">
+    <section id="servicios" className="bg-gradient-to-b from-ice to-white py-24 sm:py-28">
       <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16">
         <SectionHeading
           eyebrow="Servicios"
@@ -38,7 +38,7 @@ export default function ValueProps() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map(({ icon: Icon, title, text }, i) => (
             <div key={title} data-reveal style={revealDelay(i)}>
-            <div className="lift press-card group h-full rounded-2xl border border-slate-200/80 bg-white p-6 hover:border-slate-300 hover:shadow-[0_16px_34px_-20px_rgba(15,23,42,0.35)]">
+            <div className="lift press-card group h-full rounded-2xl border border-slate-200/80 bg-white p-6 hover:border-blue-200 hover:shadow-[0_16px_34px_-20px_rgba(15,23,42,0.35)]">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-accent transition-colors duration-300 ease-out group-hover:bg-accent group-hover:text-white">
                 <Icon size={20} />
               </span>

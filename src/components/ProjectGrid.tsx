@@ -78,7 +78,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
                         rel="noopener noreferrer"
                         className={`press inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold ${
                           p.embeddable
-                            ? "border border-slate-200 py-2 text-ink hover:border-slate-300 hover:bg-soft"
+                            ? "border border-slate-200 py-2 text-ink hover:border-blue-200 hover:bg-ice"
                             : "bg-accent py-2.5 text-white hover:bg-accent-dark"
                         }`}
                       >
@@ -114,7 +114,7 @@ export default function ProjectGrid({ proyectos }: { proyectos: Proyecto[] }) {
 export function RubroTag({ rubro, className = "" }: { rubro: string; className?: string }) {
   return (
     <span
-      className={`inline-flex w-fit max-w-full items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium leading-5 tracking-wide text-slate-500 ${className}`}
+      className={`inline-flex w-fit max-w-full items-center rounded-full border border-blue-100 bg-ice px-2.5 py-0.5 text-[11px] font-medium leading-5 tracking-wide text-slate-600 ${className}`}
     >
       <span className="truncate">{rubro}</span>
     </span>

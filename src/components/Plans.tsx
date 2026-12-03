@@ -50,7 +50,7 @@ const plans: Plan[] = [
 
 export default function Plans() {
   return (
-    <section id="planes" className="bg-soft py-24 sm:py-28">
+    <section id="planes" className="bg-gradient-to-b from-lilac via-lilac/50 to-white py-24 sm:py-28">
       <div className="mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16">
         <SectionHeading
           eyebrow="Planes"
@@ -62,10 +62,10 @@ export default function Plans() {
           {plans.map((plan, i) => (
             <div key={plan.name} data-reveal style={revealDelay(i, 90)} className="flex">
             <div
-              className={`lift relative flex w-full flex-col rounded-2xl bg-white p-8 ${
+              className={`lift relative flex w-full flex-col rounded-2xl p-8 ${
                 plan.featured
-                  ? "border-2 border-accent shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] hover:shadow-[0_32px_60px_-28px_rgba(37,99,235,0.65)] lg:-my-3 lg:py-11"
-                  : "border border-slate-200 hover:border-slate-300 hover:shadow-[0_24px_50px_-30px_rgba(15,23,42,0.35)]"
+                  ? "border-2 border-accent bg-gradient-to-b from-ice to-white shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] hover:shadow-[0_32px_60px_-28px_rgba(37,99,235,0.65)] lg:-my-3 lg:py-11"
+                  : "border border-slate-200 bg-white hover:border-violet-200 hover:shadow-[0_24px_50px_-30px_rgba(15,23,42,0.35)]"
               }`}
             >
               {plan.featured && (

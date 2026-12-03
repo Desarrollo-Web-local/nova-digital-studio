@@ -6,6 +6,11 @@
   --color-soft: #f8fafc;
   --color-accent: #2563eb;
   --color-accent-dark: #1d4ed8;
+  /* Tintes suaves para romper el blanco (texto siempre ink/muted encima) */
+  --color-ice: #f0f7ff;
+  --color-ice-2: #e6f0ff;
+  --color-lilac: #f5f3ff;
+  --color-sand: #faf8f5;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 

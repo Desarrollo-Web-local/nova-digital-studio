@@ -39,6 +39,9 @@ export function Stars({ value, size = 16 }: { value: number; size?: number }) {
   );
 }
 
+/** Tintes suaves que se alternan entre las tarjetas de reseñas */
+const REVIEW_TINTS = ["bg-ice", "bg-lilac", "bg-sand"];
+
 export async function ReviewsContent() {
   const resenas = await getResenas();
 
@@ -46,15 +49,16 @@ export async function ReviewsContent() {
     <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
       {resenas.map((r, i) => {
         const nombre = (r.cliente_nombre || r.nombre || "Cliente").trim();
+        const tinte = REVIEW_TINTS[i % REVIEW_TINTS.length];
         return (
           <div key={r.id} data-reveal style={revealDelay(i, 80)} className="flex">
-            <figure className="lift press-card flex w-full flex-col rounded-2xl border border-slate-200 bg-soft p-6 hover:border-slate-300 hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.3)]">
+            <figure className={`lift press-card flex w-full flex-col rounded-2xl border border-slate-200/80 p-6 hover:border-slate-300 ${tinte} hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.3)]`}>
               <Stars value={r.calificacion} />
               <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink text-pretty">
                 “{r.comentario}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-bold text-accent">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-sm font-bold text-accent ring-1 ring-slate-200/80">
                   {nombre.charAt(0).toUpperCase()}
                 </span>
                 <span className="min-w-0">

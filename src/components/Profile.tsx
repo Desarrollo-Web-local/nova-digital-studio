@@ -32,12 +32,12 @@ const experiencia = [
 
 export default function Profile() {
   return (
-    <section id="perfil" className="relative border-t border-slate-200/70 bg-white py-24 sm:py-28">
+    <section id="perfil" className="relative border-t border-slate-200/70 bg-sand py-24 sm:py-28">
       <div className="mx-auto grid w-full max-w-[1600px] gap-14 px-6 sm:px-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20 lg:px-16">
         {/* Foto */}
         <div data-reveal="scale" className="mx-auto w-full max-w-xs sm:max-w-sm lg:sticky lg:top-32 lg:max-w-none lg:self-start">
           <div className="relative">
-            <div className="absolute -inset-4 -z-0 rounded-[2.25rem] bg-gradient-to-br from-blue-100/70 via-white to-transparent" aria-hidden="true" />
+            <div className="absolute -inset-4 -z-0 rounded-[2.25rem] bg-gradient-to-br from-ice-2 via-lilac to-transparent" aria-hidden="true" />
             <div className="relative aspect-square overflow-hidden rounded-3xl sm:aspect-[4/5] border border-slate-200 bg-white shadow-[0_30px_60px_-34px_rgba(15,23,42,0.35)]">
               {PROFILE_PHOTO ? (
                 <Image
@@ -88,12 +88,12 @@ export default function Profile() {
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {experiencia.map(({ icon: Icon, org, text, metric }, i) => (
               <li key={org} data-reveal style={revealDelay(i + 3, 80)} className="flex">
-                <div className="lift press-card group flex w-full flex-col rounded-2xl border border-slate-200/80 bg-soft/60 p-5 hover:border-slate-300 hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.35)]">
+                <div className="lift press-card group flex w-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-blue-200 hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.35)]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-accent transition-colors duration-300 ease-out group-hover:bg-accent group-hover:text-white">
                       <Icon size={19} />
                     </span>
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-accent">
+                    <span className="rounded-full bg-ice px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-accent-dark">
                       {metric}
                     </span>
                   </div>
