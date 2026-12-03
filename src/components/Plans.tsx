@@ -64,7 +64,7 @@ export default function Plans() {
             <div
               className={`lift relative flex w-full flex-col rounded-2xl p-8 ${
                 plan.featured
-                  ? "border-2 border-accent bg-gradient-to-b from-ice to-white shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] hover:shadow-[0_32px_60px_-28px_rgba(37,99,235,0.65)] lg:-my-3 lg:py-11"
+                  ? "border-2 border-accent sky-gradient-card shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] hover:shadow-[0_32px_60px_-28px_rgba(37,99,235,0.65)] lg:-my-3 lg:py-11"
                   : "border border-slate-200 bg-white hover:border-violet-200 hover:shadow-[0_24px_50px_-30px_rgba(15,23,42,0.35)]"
               }`}
             >

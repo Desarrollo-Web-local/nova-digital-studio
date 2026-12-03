@@ -37,7 +37,7 @@ export default function Profile() {
         {/* Foto */}
         <div data-reveal="scale" className="mx-auto w-full max-w-xs sm:max-w-sm lg:sticky lg:top-32 lg:max-w-none lg:self-start">
           <div className="relative">
-            <div className="absolute -inset-4 -z-0 rounded-[2.25rem] bg-gradient-to-br from-ice-2 via-lilac to-transparent" aria-hidden="true" />
+            <div className="absolute -inset-4 -z-0 rounded-[2.25rem] sky-halo" aria-hidden="true" />
             <div className="relative aspect-square overflow-hidden rounded-3xl sm:aspect-[4/5] border border-slate-200 bg-white shadow-[0_30px_60px_-34px_rgba(15,23,42,0.35)]">
               {PROFILE_PHOTO ? (
                 <Image
@@ -93,7 +93,7 @@ export default function Profile() {
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-accent transition-colors duration-300 ease-out group-hover:bg-accent group-hover:text-white">
                       <Icon size={19} />
                     </span>
-                    <span className="rounded-full bg-ice px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-accent-dark">
+                    <span className="rounded-full sky-gradient px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-accent-dark ring-1 ring-sky-200/60">
                       {metric}
                     </span>
                   </div>

@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-16 px-6 sm:px-10 lg:px-16 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <span
-            className="hero-in inline-flex items-center gap-2 rounded-full border border-blue-100 bg-ice px-3 py-1 text-xs font-semibold text-muted"
+            className="hero-in inline-flex items-center gap-2 rounded-full border border-sky-200/70 sky-gradient px-3 py-1 text-xs font-semibold text-ink"
             style={heroDelay(0)}
           >
             <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -43,7 +43,7 @@ export default function Hero() {
             </a>
             <a
               href="#portafolio"
-              className="press inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/70 px-6 py-3.5 text-sm font-semibold text-ink hover:border-blue-200 hover:bg-ice"
+              className="press inline-flex items-center justify-center rounded-full sky-hover border border-slate-200 bg-white/70 px-6 py-3.5 text-sm font-semibold text-ink hover:border-sky-200"
             >
               Ver portafolio
             </a>
@@ -71,7 +71,7 @@ export default function Hero() {
 function HeroPreview() {
   return (
     <div className="hero-in relative mx-auto w-full max-w-lg lg:max-w-none" style={heroDelay(200)} aria-hidden="true">
-      <div className="absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-br from-ice-2 via-white to-lilac" />
+      <div className="absolute -inset-8 -z-10 rounded-[3rem] sky-halo" />
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_30px_60px_-30px_rgba(15,23,42,0.25)]">
         <div className="flex items-center gap-2 border-b border-slate-100 bg-soft px-4 py-3">
@@ -124,7 +124,7 @@ function HeroPreview() {
       </div>
 
       <div className="float-soft absolute -left-4 top-1/3 hidden items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg sm:flex">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-accent">
+        <span className="grid h-9 w-9 place-items-center rounded-lg sky-gradient text-accent-dark">
           <Wallet size={18} />
         </span>
         <div>

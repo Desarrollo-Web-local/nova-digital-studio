@@ -39,7 +39,7 @@ export default function ValueProps() {
           {items.map(({ icon: Icon, title, text }, i) => (
             <div key={title} data-reveal style={revealDelay(i)}>
             <div className="lift press-card group h-full rounded-2xl border border-slate-200/80 bg-white p-6 hover:border-blue-200 hover:shadow-[0_16px_34px_-20px_rgba(15,23,42,0.35)]">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-accent transition-colors duration-300 ease-out group-hover:bg-accent group-hover:text-white">
+              <span className="grid h-11 w-11 place-items-center rounded-xl sky-gradient text-accent-dark transition-colors duration-300 ease-out group-hover:bg-none group-hover:bg-accent group-hover:text-white">
                 <Icon size={20} />
               </span>
               <h3 className="mt-5 text-base font-bold text-ink">{title}</h3>

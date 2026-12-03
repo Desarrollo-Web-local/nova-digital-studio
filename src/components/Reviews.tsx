@@ -40,7 +40,7 @@ export function Stars({ value, size = 16 }: { value: number; size?: number }) {
 }
 
 /** Tintes suaves que se alternan entre las tarjetas de reseñas */
-const REVIEW_TINTS = ["bg-ice", "bg-lilac", "bg-sand"];
+const REVIEW_TINTS = ["sky-gradient-card", "bg-lilac", "bg-sand"];
 
 export async function ReviewsContent() {
   const resenas = await getResenas();
