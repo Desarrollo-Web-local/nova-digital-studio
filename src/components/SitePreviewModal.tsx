@@ -9,6 +9,47 @@ type Device = "desktop" | "mobile";
 /** Si el sitio no termina de cargar en este tiempo, se ofrece abrirlo en una pestaña nueva */
 const LOAD_TIMEOUT_MS = 10000;
 
+/** Ancho con el que se renderiza la vista Escritorio cuando el marco es más angosto (se escala para caber) */
+const DESKTOP_WIDTH = 1280;
+
+/**
+ * Mide el marco de la vista Escritorio. Si es más angosto que DESKTOP_WIDTH, devuelve
+ * el estilo para renderizar el iframe a 1280px y reducirlo proporcionalmente;
+ * así en un celular se ve el diseño de escritorio real y no la versión móvil.
+ */
+function useDesktopScale(active: boolean) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!active || !el) {
+      setSize(null);
+      return;
+    }
+    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [active]);
+
+  if (!active || !size || size.w === 0 || size.w >= DESKTOP_WIDTH) {
+    return { frameRef, iframeStyle: undefined };
+  }
+  const scale = size.w / DESKTOP_WIDTH;
+  const iframeStyle: React.CSSProperties = {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: DESKTOP_WIDTH,
+    height: size.h / scale,
+    transform: `scale(${scale})`,
+    transformOrigin: "top left",
+  };
+  return { frameRef, iframeStyle };
+}
+
 export default function SitePreviewModal({
   url,
   title,
@@ -27,6 +68,7 @@ export default function SitePreviewModal({
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { frameRef, iframeStyle } = useDesktopScale(device === "desktop");
   // Cierre animado: se marca data-closing y se desmonta al terminar la animación (180ms)
   const [closing, setClosing] = useState(false);
   const requestClose = useCallback(() => setClosing(true), []);
@@ -148,9 +190,10 @@ export default function SitePreviewModal({
         {/* Área de navegación */}
         <div className="relative flex flex-1 justify-center overflow-hidden bg-soft">
           <div
-            className={`relative h-full transition-[width] duration-300 ease-out ${
+            ref={frameRef}
+            className={`relative h-full overflow-hidden transition-[width] duration-300 ease-out ${
               device === "mobile"
-                ? "my-3 w-[390px] max-w-full overflow-hidden rounded-[2rem] border-[6px] border-ink shadow-xl sm:my-5"
+                ? "my-3 w-[390px] max-w-full rounded-[2rem] border-[6px] border-ink shadow-xl sm:my-5"
                 : "w-full"
             }`}
             style={device === "mobile" ? { height: "calc(100% - 2.5rem)" } : undefined}
@@ -212,6 +255,8 @@ export default function SitePreviewModal({
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full w-full bg-white"
+              // Escritorio en marco angosto: 1280px escalado; en Móvil o pantallas anchas, sin escala
+              style={iframeStyle}
             />
           </div>
         </div>
