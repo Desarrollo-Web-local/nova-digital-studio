@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { SITE_ORIGINS } from "./config";
 import { createPublicClient } from "./supabase";
 import type { Proyecto, Resena } from "./types";
 
@@ -27,9 +28,11 @@ export async function getProyectos(): Promise<Proyecto[]> {
 }
 
 /**
- * Revisa las cabeceras del sitio: si envía X-Frame-Options o una CSP con
- * frame-ancestors restrictivo, el navegador no lo mostrará dentro de un iframe.
- * Ante cualquier duda (timeout, error de red) se asume que sí se puede.
+ * Revisa las cabeceras del sitio para saber si el navegador lo mostrará dentro
+ * de un iframe en esta página. Igual que los navegadores, si hay CSP
+ * `frame-ancestors` manda ella y se ignora X-Frame-Options; si no la hay, se
+ * respeta X-Frame-Options. Ante cualquier duda (timeout, error de red) se asume
+ * que sí se puede: el iframe tiene su propio respaldo si no llega a cargar.
  */
 async function canBeFramed(url: string): Promise<boolean> {
   try {
@@ -41,17 +44,58 @@ async function canBeFramed(url: string): Promise<boolean> {
     });
     res.body?.cancel().catch(() => {});
 
+    const csp = res.headers.get("content-security-policy")?.toLowerCase() ?? "";
+    const fa = csp
+      .split(";")
+      .map((d) => d.trim())
+      .find((d) => d.startsWith("frame-ancestors"));
+    if (fa) {
+      const sources = fa.split(/\s+/).slice(1);
+      return ourOrigins().some((origin) => sources.some((s) => sourceMatches(s, origin)));
+    }
+
     const xfo = res.headers.get("x-frame-options")?.toLowerCase();
     if (xfo && (xfo.includes("deny") || xfo.includes("sameorigin"))) return false;
-
-    const csp = res.headers.get("content-security-policy")?.toLowerCase() ?? "";
-    const fa = csp.split(";").map((d) => d.trim()).find((d) => d.startsWith("frame-ancestors"));
-    if (fa && !fa.includes("*")) return false;
 
     return true;
   } catch {
     return true;
   }
+}
+
+/** Orígenes de este sitio: los fijos de config + los que entrega Vercel en cada despliegue */
+function ourOrigins(): URL[] {
+  const hosts = [
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_URL,
+  ]
+    .filter(Boolean)
+    .map((h) => `https://${h}`);
+  return [...new Set([...SITE_ORIGINS, ...hosts])].map((o) => new URL(o));
+}
+
+/** ¿La fuente CSP (ej: "https://*.vercel.app", "*", "https:") autoriza este origen? */
+function sourceMatches(source: string, origin: URL): boolean {
+  if (source === "*") return true;
+  if (source === "'none'" || source === "'self'" || source.startsWith("'")) return false;
+  if (/^[a-z][a-z0-9+.-]*:$/.test(source)) return origin.protocol === source;
+
+  const m = source.match(/^(?:([a-z][a-z0-9+.-]*):\/\/)?([^/:]+)(?::(\d+|\*))?/);
+  if (!m) return false;
+  const [, scheme, host, port] = m;
+
+  if (scheme && `${scheme}:` !== origin.protocol) return false;
+  if (!scheme && origin.protocol !== "https:" && origin.protocol !== "http:") return false;
+
+  const hostOk = host.startsWith("*.")
+    ? origin.hostname.endsWith(host.slice(1))
+    : origin.hostname === host;
+  if (!hostOk) return false;
+
+  if (port === "*") return true;
+  const defaultPort = origin.protocol === "https:" ? "443" : "80";
+  return (port ?? defaultPort) === (origin.port || defaultPort);
 }
 
 export async function getResenas(): Promise<Resena[]> {

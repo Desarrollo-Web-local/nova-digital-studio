@@ -36,5 +36,15 @@ export function domainOf(url: string) {
  * public/ (ej. public/Matias.jpeg, idealmente 800×800 o más) y escribe aquí
  * su ruta pública, ej. "/Matias.jpeg". Si está vacío se muestra un marcador.
  */
+/**
+ * Orígenes desde los que se sirve este sitio. Se usan para saber si un proyecto
+ * del portafolio nos autoriza en su CSP `frame-ancestors` (vista previa en iframe).
+ * En Vercel se agregan solos el dominio de producción y el del despliegue actual.
+ */
+export const SITE_ORIGINS = [
+  "https://nova-digital-studio-us9y.vercel.app",
+  "http://localhost:3000",
+];
+
 export const PROFILE_PHOTO = "/Matias.jpeg";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/matiastiradoingcivilindustrial";
